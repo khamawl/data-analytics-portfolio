@@ -1,0 +1,11 @@
+DEFINE
+    MEASURE 'Sales'[Actual AUD m] = SUM(Sales[Observed])
+    MEASURE 'Sales'[Forecast AUD m] = SUM(Sales[Plan])
+    MEASURE 'Sales'[Absolute error AUD m] = SUMX(Sales, ABS(Sales[Plan] - Sales[Observed]))
+    MEASURE 'Sales'[WAPE] = DIVIDE([Absolute error AUD m], [Actual AUD m])
+    MEASURE 'Sales'[Seasonal WAPE] = DIVIDE(SUMX(Sales, ABS(Sales[Seasonal] - Sales[Observed])), [Actual AUD m])
+    MEASURE 'Sales'[Bias] = DIVIDE([Forecast AUD m] - [Actual AUD m], [Actual AUD m])
+    MEASURE 'Sales'[Gain pp] = 100 * ([Seasonal WAPE] - [WAPE])
+    MEASURE 'Sales'[Markets behind] = COUNTROWS(FILTER(VALUES(Market[Region]), [Gain pp] < 0)) + 0
+EVALUATE
+    SUMMARIZECOLUMNS(Market[Region], "Actual", [Actual AUD m], "WAPE", [WAPE], "Gain", [Gain pp])
