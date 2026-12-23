@@ -36,4 +36,4 @@ Open either analysis.ipynb and run all cells in order. Keep each project next to
 
 ## Scope
 
-Independent, AI-assisted portfolio studies on public teaching and statistical datasets. No client relationships or realized financial benefits are implied. Attribution and transformations are documented with each dataset.
+Independent portfolio studies using public educational and statistical datasets. Source attribution, cleaning steps, and feature transformations are documented in each project.
